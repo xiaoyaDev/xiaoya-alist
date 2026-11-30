@@ -6115,26 +6115,10 @@ function main_other_tools() {
     1)
         clear
         main_portainer
-        ;;
-    2)
-        clear
-        main_auto_symlink
-        ;;
-    3)
-        clear
-        main_onelist
-        ;;
-    4)
-        clear
-        main_xiaoya_proxy
-        ;;
+        ;;    
     5)
         clear
         main_xiaoya_aliyuntvtoken_connector
-        ;;
-    6)
-        clear
-        main_xiaoya_alist_tvbox
         ;;
     7)
         clear
