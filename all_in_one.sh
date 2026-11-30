@@ -6104,7 +6104,6 @@ function main_other_tools() {
     echo -e "${Blue}其他工具${Font}\n"
     echo -ne "${INFO} 界面加载中...${Font}\r"
     echo -e "1、安装/更新/卸载 Portainer                       当前状态：$(judgment_container "${portainer_name}")
-4、安装/更新/卸载 Xiaoya Proxy                    当前状态：$(judgment_container xiaoya-proxy)
 5、安装/更新/卸载 Xiaoya aliyuntvtoken_connector  当前状态：$(judgment_container xiaoya-aliyuntvtoken_connector)
 7、安装/更新/卸载 LrcAPI                          当前状态：$(judgment_container lrcapi)"
     echo -e "8、查看系统磁盘挂载"
