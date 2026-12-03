@@ -3957,7 +3957,7 @@ function xiaoya_emd_pathlib() {
     sedsh '/^[[:space:]]*$/d' "${PATHLIB_DIR}"
     while true; do
         clear
-        emd_all_paths=('动漫/' '每日更新/' '电影/' '电视剧/' '纪录片/' '纪录片（已刮削）/' '综艺/' '音乐/' '测试/' '📺画质演示测试（4K，8K，HDR，Dolby）/')
+        emd_all_paths=('动漫/' '每日更新/' '电影/' '电视剧/' '纪录片/' '纪录片（已刮削）/' '综艺/' '音乐/')
         interface=
         file_array=()
         while IFS= read -r line; do
