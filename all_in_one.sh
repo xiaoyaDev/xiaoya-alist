@@ -3196,13 +3196,11 @@ function choose_emby_image() {
     if [ "${DOCKER_ARCH}" == "linux/amd64" ]; then
         INFO "请选择使用的Emby镜像 [ 1:emby/embyserver | 2:iceyheart/embycrk ]（默认 1）"
         read -erp "IMAGE:" IMAGE
-        [[ -z "${IMAGE}" ]] && IMAGE="1"
+        [[ -z "${IMAGE}" ]] && IMAGE="2"
         if [[ ${IMAGE} == [1] ]]; then
             CHOOSE_EMBY=emby_embyserver
         elif [[ ${IMAGE} == [2] ]]; then
             CHOOSE_EMBY=iceyheart_embycrk
-        elif [[ ${IMAGE} == [3] ]]; then
-            CHOOSE_EMBY=lovechen_embyserver
         else
             ERROR "输入无效，请重新选择"
             choose_emby_image
@@ -3211,7 +3209,7 @@ function choose_emby_image() {
         WARN "${DOCKER_ARCH} 只支持官方镜像！"
         INFO "请选择使用的Emby镜像 [ 1:emby/embyserver | 2:iceyheart/embycrk ]（默认 1）"
         read -erp "IMAGE:" IMAGE
-        [[ -z "${IMAGE}" ]] && IMAGE="1"
+        [[ -z "${IMAGE}" ]] && IMAGE="2"
         if [[ ${IMAGE} == [1] ]]; then
             CHOOSE_EMBY=emby_embyserver
         elif [[ ${IMAGE} == [2] ]]; then
