@@ -54,14 +54,12 @@ if [ -n "${XIAOYA_BRANCH}" ]; then
         fi
     fi
 else
-    if ! curl -sL https://ddsrem.com/xiaoya/all_in_one.sh -o /tmp/xiaoya_install.sh; then
         if ! curl -sL https://fastly.jsdelivr.net/gh/xiaoyaDev/xiaoya-alist@latest/all_in_one.sh -o /tmp/xiaoya_install.sh; then
             if ! curl -sL https://raw.githubusercontent.com/xiaoyaDev/xiaoya-alist/master/all_in_one.sh -o /tmp/xiaoya_install.sh; then
                 ERROR "脚本获取失败！"
                 exit 1
             fi
         fi
-    fi
 fi
 INFO "脚本获取成功！"
 # shellcheck disable=SC2068
