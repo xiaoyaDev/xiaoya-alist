@@ -1259,11 +1259,11 @@ function install_xiaoya_alist() {
 
     settings_aliyunpan_refreshtoken "${CONFIG_DIR}"
 
-    if [ -f "${CONFIG_DIR}/open_tv_token_url.txt" ]; then
-        check_aliyunpan_tvtoken "${CONFIG_DIR}"
-    else
-        settings_aliyunpan_opentoken "${CONFIG_DIR}"
-    fi
+#    if [ -f "${CONFIG_DIR}/open_tv_token_url.txt" ]; then
+#        check_aliyunpan_tvtoken "${CONFIG_DIR}"
+#    else
+#        settings_aliyunpan_opentoken "${CONFIG_DIR}"
+#    fi
 
     settings_aliyunpan_folder_id "${CONFIG_DIR}"
 
