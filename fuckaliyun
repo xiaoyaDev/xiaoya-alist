@@ -649,9 +649,38 @@ function enter_aliyunpan_opentoken() {
 
 function settings_aliyunpan_opentoken() {
 
-    if [ -f "${1}/open_tv_token_url.txt" ]; then
-        mv "${1}/open_tv_token_url.txt" "${1}/open_tv_token_url.txt.bak"
-    fi
+    #if [ -f "${1}/open_tv_token_url.txt" ]; then
+    #    mv "${1}/open_tv_token_url.txt" "${1}/open_tv_token_url.txt.bak"
+    #fi
+    config_dir=${1}
+    if [ -n "${config_dir}" ]; then
+        qrocde_common "阿里云盘 TV Token" "${config_dir}" "/aliyuntvtoken/alitoken2.py"
+        if [ ! -f "${config_dir}/open_tv_token_url.txt" ] || [ ! -f "${config_dir}/myopentoken.txt" ]; then
+            ERROR "阿里云盘 TV Token 配置失败！"
+            exit 1
+        fi
+        if ! docker container inspect xiaoya-aliyuntvtoken_connector > /dev/null 2>&1; then
+            while true; do
+                INFO "是否自建阿里云盘 TV Token 令牌刷新接口 [Y/n]（默认 Y）"
+                read -erp "INSTALL_TVTOKEN:" INSTALL_TVTOKEN
+                [[ -z "${INSTALL_TVTOKEN}" ]] && INSTALL_TVTOKEN="Y"
+                if [[ ${INSTALL_TVTOKEN} == [YyNn] ]]; then
+                    break
+                else
+                    ERROR "非法输入，请输入 [Y/n]"
+                fi
+            done
+            if [[ ${INSTALL_TVTOKEN} == [Yy] ]]; then
+                install_xiaoya_aliyuntvtoken_connector "${config_dir}"
+            else
+                WARN "请手动配置 ${config_dir}/open_tv_token_url.txt 文件，内容为 TV Token 令牌刷新接口地址"
+                WARN "配置完成请手动重启小雅容器！"
+            fi
+        fi
+    else
+        ERROR "小雅配置文件目录获取失败咯！请检查小雅容器是否已创建！"
+        exit 1
+    fi    
 
     if [ "${2}" == "force" ]; then
         enter_aliyunpan_opentoken "${1}"
@@ -5646,8 +5675,7 @@ function uninstall_xiaoya_aliyuntvtoken_connector() {
             settings_aliyunpan_opentoken "${config_dir}" force
         fi
     else
-        INFO "切换使用公共鉴权接口：https://www.voicehub.top/api/v1/oauth/alipan/token"
-        echo "https://www.voicehub.top/api/v1/oauth/alipan/token" > "${config_dir}/open_tv_token_url.txt"
+        echo "http://172.17.0.1:34278/oauth/alipan/token" > "${config_dir}/open_tv_token_url.txt"
     fi
 
     if docker container inspect "${xiaoya_name}" > /dev/null 2>&1; then
