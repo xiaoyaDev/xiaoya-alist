@@ -655,10 +655,10 @@ function settings_aliyunpan_opentoken() {
     config_dir=${1}
     if [ -n "${config_dir}" ]; then
         qrocde_common "阿里云盘 TV Token" "${config_dir}" "/aliyuntvtoken/alitoken2.py"
-        if [ ! -f "${config_dir}/open_tv_token_url.txt" ] || [ ! -f "${config_dir}/myopentoken.txt" ]; then
-            ERROR "阿里云盘 TV Token 配置失败！"
-            exit 1
-        fi
+        #if [ ! -f "${config_dir}/open_tv_token_url.txt" ] || [ ! -f "${config_dir}/myopentoken.txt" ]; then
+        #    ERROR "阿里云盘 TV Token 配置失败！"
+        #    exit 1
+        #fi
         if ! docker container inspect xiaoya-aliyuntvtoken_connector > /dev/null 2>&1; then
             while true; do
                 INFO "是否自建阿里云盘 TV Token 令牌刷新接口 [Y/n]（默认 Y）"
