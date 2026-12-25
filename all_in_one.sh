@@ -680,7 +680,7 @@ function settings_aliyunpan_opentoken() {
     else
         ERROR "小雅配置文件目录获取失败咯！请检查小雅容器是否已创建！"
         exit 1
-    fi    
+    fi
 
     if [ "${2}" == "force" ]; then
         enter_aliyunpan_opentoken "${1}"
