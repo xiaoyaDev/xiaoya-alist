@@ -693,9 +693,9 @@ function settings_aliyunpan_opentoken() {
     else
         myopentokenfilesize=$(cat "${1}"/myopentoken.txt)
         myopentokenstringsize=${#myopentokenfilesize}
-        if [ "$myopentokenstringsize" -le 279 ] || ! check_aliyunpan_opentoken "${1}"; then
-            enter_aliyunpan_opentoken "${1}"
-        fi
+        #if [ "$myopentokenstringsize" -le 279 ] || ! check_aliyunpan_opentoken "${1}"; then
+        #    enter_aliyunpan_opentoken "${1}"
+        #fi
     fi
 
 }
