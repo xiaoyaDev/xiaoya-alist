@@ -649,9 +649,9 @@ function enter_aliyunpan_opentoken() {
 
 function settings_aliyunpan_opentoken() {
 
-    #if [ -f "${1}/open_tv_token_url.txt" ]; then
-    #    mv "${1}/open_tv_token_url.txt" "${1}/open_tv_token_url.txt.bak"
-    #fi
+    if [ -f "${1}/open_tv_token_url.txt" ]; then
+        mv "${1}/open_tv_token_url.txt" "${1}/open_tv_token_url.txt.bak"
+    fi
     config_dir=${1}
     if [ -n "${config_dir}" ]; then
         qrocde_common "阿里云盘 TV Token" "${config_dir}" "/aliyuntvtoken/alitoken2.py"
@@ -1259,11 +1259,11 @@ function install_xiaoya_alist() {
 
     settings_aliyunpan_refreshtoken "${CONFIG_DIR}"
 
-    #if [ -f "${CONFIG_DIR}/open_tv_token_url.txt" ]; then
-    #    check_aliyunpan_tvtoken "${CONFIG_DIR}"
-    #else
-    #    settings_aliyunpan_opentoken "${CONFIG_DIR}"
-    #fi
+    if [ -f "${CONFIG_DIR}/open_tv_token_url.txt" ]; then
+        check_aliyunpan_tvtoken "${CONFIG_DIR}"
+    else
+        settings_aliyunpan_opentoken "${CONFIG_DIR}"
+    fi
 
     settings_aliyunpan_folder_id "${CONFIG_DIR}"
 
