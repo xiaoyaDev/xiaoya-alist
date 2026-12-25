@@ -12,8 +12,8 @@ export PATH
 #   > < | |/ _` |/ _ \| | | |/ _` |   / /\ \ | | / __| __|
 #  / . \| | (_| | (_) | |_| | (_| |  / ____ \| | \__ \ |_
 # /_/ \_\_|\__,_|\___/ \__, |\__,_| /_/    \_\_|_|___/\__|
-#                       __/ |
-#                      |___/
+    #                   __/ |
+    #                  |___/
 #
 # Copyright (c) 2024 DDSRem <https://blog.ddsrem.com>
 #
@@ -1259,34 +1259,34 @@ function install_xiaoya_alist() {
 
     settings_aliyunpan_refreshtoken "${CONFIG_DIR}"
 
-#    if [ -f "${CONFIG_DIR}/open_tv_token_url.txt" ]; then
-#        check_aliyunpan_tvtoken "${CONFIG_DIR}"
-#    else
-#        settings_aliyunpan_opentoken "${CONFIG_DIR}"
-#    fi
+    #if [ -f "${CONFIG_DIR}/open_tv_token_url.txt" ]; then
+    #    check_aliyunpan_tvtoken "${CONFIG_DIR}"
+    #else
+    #    settings_aliyunpan_opentoken "${CONFIG_DIR}"
+    #fi
 
     settings_aliyunpan_folder_id "${CONFIG_DIR}"
 
-#    settings_quark_cookie "${CONFIG_DIR}"
-#
-#    if [ -f "${CONFIG_DIR}/quark_cookie.txt" ] && [ ! -f "${CONFIG_DIR}/quarkshare_list.txt" ] && command -v base64 > /dev/null 2>&1; then
-#        while true; do
-#            INFO "是否使用小雅官方分享的 quarkshare_list.txt 文件 [Y/n]（默认 y）"
-#            read -erp "quarkshare_list_choose:" quarkshare_list_choose
-#            [[ -z "${quarkshare_list_choose}" ]] && quarkshare_list_choose="y"
-#            if [[ ${quarkshare_list_choose} == [YyNn] ]]; then
-#                break
-#            else
-#                ERROR "非法输入，请输入 [Y/n]"
-#            fi
-#        done
-#        if [[ ${quarkshare_list_choose} == [Yy] ]]; then
-#            echo "${quarkshare_list_base64}" | base64 --decode > "${CONFIG_DIR}/quarkshare_list.txt"
-#            auto_chown "${CONFIG_DIR}/quarkshare_list.txt"
-#        fi
-#    fi
-#
-#    settings_uc_cookie "${CONFIG_DIR}"
+    #settings_quark_cookie "${CONFIG_DIR}"
+
+    #if [ -f "${CONFIG_DIR}/quark_cookie.txt" ] && [ ! -f "${CONFIG_DIR}/quarkshare_list.txt" ] && command -v base64 > /dev/null 2>&1; then
+    #    while true; do
+    #        INFO "是否使用小雅官方分享的 quarkshare_list.txt 文件 [Y/n]（默认 y）"
+    #        read -erp "quarkshare_list_choose:" quarkshare_list_choose
+    #        [[ -z "${quarkshare_list_choose}" ]] && quarkshare_list_choose="y"
+    #        if [[ ${quarkshare_list_choose} == [YyNn] ]]; then
+    #            break
+    #        else
+    #            ERROR "非法输入，请输入 [Y/n]"
+    #        fi
+    #    done
+    #    if [[ ${quarkshare_list_choose} == [Yy] ]]; then
+    #        echo "${quarkshare_list_base64}" | base64 --decode > "${CONFIG_DIR}/quarkshare_list.txt"
+    #        auto_chown "${CONFIG_DIR}/quarkshare_list.txt"
+    #    fi
+    #fi
+
+    #settings_uc_cookie "${CONFIG_DIR}"
 
     settings_115_cookie "${CONFIG_DIR}"
 
