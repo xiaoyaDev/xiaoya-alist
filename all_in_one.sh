@@ -6414,15 +6414,18 @@ function first_init() {
             curl -sL https://raw.githubusercontent.com/xiaoyaDev/xiaoya-alist/master/xiaoya_alist -o /tmp/xiaoya_alist
             if ! grep -q 'alias xiaoya' /etc/profile; then
                 echo -e "alias xiaoya='bash -c \"\$(curl -sLk https://raw.githubusercontent.com/xiaoyaDev/xiaoya-alist/master/xiaoya_alist)\"'" >> /etc/profile
+                source /etc/profile
             fi
         else
             if ! grep -q 'alias xiaoya' /etc/profile; then
                 echo -e "alias xiaoya='bash -c \"\$(curl -sLk https://fastly.jsdelivr.net/gh/xiaoyaDev/xiaoya-alist@latest/xiaoya_alist)\"'" >> /etc/profile
+                source /etc/profile
             fi
         fi
     else
         if ! grep -q 'alias xiaoya' /etc/profile; then
             echo -e "alias xiaoya='bash -c \"\$(curl -sLk https://ddsrem.com/xiaoya_install.sh)\"'" >> /etc/profile
+            source /etc/profile
         fi
     fi
     # 兼容仓库迁移
